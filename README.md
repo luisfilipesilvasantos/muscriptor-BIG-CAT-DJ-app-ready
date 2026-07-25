@@ -9,6 +9,37 @@ MuScriptor is the first music transcription model that has been trained on a lar
 
 [Online Demo](https://muscriptor.kyutai.org) | [Paper](https://arxiv.org/abs/2607.08168v1) | [HuggingFace](https://huggingface.co/MuScriptor)
 
+## Gradio App
+
+Este repositório inclui uma **interface Gradio** para transcrever áudio para MIDI com suporte a **GPU CUDA** (RTX 3060 testada).
+
+### Como usar
+
+```bash
+# 1. Executar a app Gradio
+.\run_gradio.bat
+
+# 2. Abrir no navegador: http://127.0.0.1:7860
+# 3. Carregar um arquivo de áudio (WAV, MP3, FLAC, etc)
+# 4. Clicar em "Transcrever com CUDA"
+# 5. Descarregar o ficheiro MIDI
+```
+
+### Requisitos
+
+- **Python 3.10–3.13** com `uv` instalado
+- **Conta HuggingFace** (gratuita) para aceitar a licença do modelo:
+  ```bash
+  uvx hf auth login
+  ```
+- **Modelo large** (5GB): colocar `muscriptor-large.safetensors` na raiz do projeto
+
+### Notas
+
+- Usa `uvx --torch-backend cu128` para ativar CUDA
+- Em CPU, a transcrição é muito lenta com o modelo large
+- O ficheiro `.safetensors` não está incluído no repositório (ver `.gitignore`)
+
 <!-- TODO: record the demo GIF (web UI piano roll), save it as assets/demo.gif,
      then uncomment:
 <p align="center">
